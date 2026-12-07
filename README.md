@@ -10,6 +10,10 @@ A photon is a particle of light. A neutron is an electrically neutral particle f
 
 The two source CSVs contain **86,872 events** (43,512 neutrons and 43,360 photons), with 11 detector measurements and no missing measurement values. The notebook retained every second row to reduce computation. Scatter plots and correlations guided feature selection. For example, the energy measurements `E` and `E1` were strongly correlated (*r* = 0.95), which motivated testing whether a different measurement could add information to `E1`.
 
+![Detector events unfold from energy alone to energy and hit count. Test accuracy rises from 93.76% to 95.06%.](figures/03-the-second-feature-reveals-itself.gif)
+
+*The animation shows how a particular event, the purple diamond, is classified as a photon or neutron based on its nearest 29 neighbours. There are 15 photon and 14 neutrons, hence the model identifies it to be a photon.*
+
 The original notebook varied the number of neighbors, plotted decision boundaries and compared kNN, which learns from labeled events, with k-means, which groups events by similarity. The single-feature baselines, standardized kNN scores and error counts below come from follow-up calculations using the same data and split. [Open the original notebook and saved plots](./Machine-Learning-Phyiscs.ipynb)
 
 ## Which measurements helped?
