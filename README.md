@@ -1,6 +1,6 @@
 # Identifying neutrons and photons from detector measurements
 
-Can the energy and hit count recorded by a detector tell us which particle produced a signal? In this analysis, a k-nearest neighbors (kNN) classifier correctly identified **95.06% of test events** using those two measurements. Energy alone reached **93.76%**. Adding hit count helped recover photons that another feature pair missed, at the cost of accepting more neutrons as photons.
+Can the energy and hit count recorded by a detector tell us which particle produced a signal? In this analysis, a k-nearest neighbors (kNN) classifier correctly identified **95.06% of test events** using those two measurements. Energy alone reached **93.76%**. Adding hit count helped recover photons that another feature pair missed, at the cost of accepting more neutrons as photons. Additionally, we compare the performacne of an **unsupervised clustering algorithm** (**k-means**) with a **supervised (regression) classification algorithm** (**kNN**) in order to correctly identify the scattering events
 
 A photon is a particle of light. A neutron is an electrically neutral particle found in atomic nuclei. Neither leaves a direct track in a conventional tracking detector, but their interactions with detector material can produce different patterns of deposited energy. Identifying the particle from those patterns helps physicists reconstruct what happened in a scattering event. [How particle detectors work](https://home.cern/science/experiments/how-detector-works/)
 
@@ -14,7 +14,7 @@ The two source CSVs contain **86,872 events** (43,512 neutrons and 43,360 photon
 
 *The animation shows how a particular event, the purple diamond, is classified as either photon or neutron based on the nearest 29 neighbours. There are 15 photon and 14 neutrons, hence the model identifies it to be a photon.*
 
-The original notebook varied the number of neighbors, plotted decision boundaries and compared kNN, which learns from labeled events, with k-means, which groups events by similarity. The single-feature baselines, standardized kNN scores and error counts below come from follow-up calculations using the same data and split. [Open the original notebook and saved plots](./Machine-Learning-Phyiscs.ipynb)
+The notebook varies the number of neighbors, plots decision boundaries and compared kNN, which learns from labeled events, with k-means, which groups events by similarity. [Open the original notebook and saved plots](./Machine-Learning-Phyiscs.ipynb)
 
 ## Which measurements helped?
 
