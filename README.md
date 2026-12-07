@@ -55,6 +55,11 @@ The test set contained 10,824 photons and 10,894 neutrons. The table compares th
 
 We used k-means to ask whether the detector measurements would naturally group photons and neutrons without using their known identities. We asked for two clusters because the dataset contains two particle types. For each pair of measurements, we standardized both features to put them on comparable scales. K-means then alternated between assigning each event to the nearest cluster center and moving each center to the average position of its assigned events.
 
+![K-means alternates between assigning detector events to the nearest cluster center and moving each center to the mean of its assigned events.](figures/k-means-assign-and-update.gif)
+
+*Animated iterations of how k-means groups detector events. The events first take the color of their nearest center, this then proceeds to move to the average position of their assigned events. The plot only shows a subset of the total detector events while all of them are used for the full clustering.*
+
+
 Once the clusters were formed, the notebook treated one cluster as neutrons and the other as photons. It then compared those assignments with the known labels. **Cluster agreement** is the share of events whose cluster assignment matched their particle type.
 
 | Detector inputs | k-means cluster agreement | kNN test accuracy with standardized inputs |
@@ -65,6 +70,10 @@ Once the clusters were formed, the notebook treated one cluster as neutrons and 
 **The two methods preferred different measurements.** With hit count, k-means placed more true photons in the photon cluster (14,857 versus 13,782), but it also placed many more neutrons there (2,484 versus 13). That trade-off lowered overall cluster agreement. For kNN, hit count gave the highest test accuracy. K-means divides the measurement space according to which of two centers is closer. kNN uses the labels of nearby training events, so the decision can vary across the measurement space.
 
 The two percentages answer different questions. K-means agreement describes how closely the groups matched the known particle types on the events used to form them. kNN test accuracy measures how often a model trained on labelled examples got the particle type right on held-out events. In this study, k-means helped show how the measurements grouped on their own, while kNN showed how those same measurements could be used to identify particles when labelled examples were available.
+
+![K-means and kNN boundaries on identical axes, highlighting one photon the methods assign differently.](figures/k-means-vs-knn-boundaries.gif)
+
+*A particular event (the purple diamond) is revealed to take two different labels depending on which algorithm is used (k-means vs kNN). We also see the respective decision boundaries resulting from the two methods.*
 
 The notebook used one fixed split (21,717 training events and 21,718 test events, with one sampled row skipped by the split code). The same split informed feature and neighbor selection, so the reported differences describe this dataset and split. The notebook also explored a physics figure of merit. Its signal count includes misidentified neutrons, so the error analysis above uses the directly verified particle counts.
 
